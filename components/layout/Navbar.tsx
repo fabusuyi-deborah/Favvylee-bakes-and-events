@@ -75,9 +75,10 @@ export default function Navbar() {
                 <Link
                   href={link.href}
                   aria-current={pathname === link.href ? "page" : undefined}
-                  className={`text-[15px] font-semibold text-primary hover:text-secondary transition-colors uppercase tracking-wide pb-1 border-b-2 ${
-                    pathname === link.href ? "border-primary" : "border-transparent"
-                  }`}
+                  className={`text-[15px] font-semibold hover:text-secondary transition-colors uppercase tracking-wide pb-1 border-b-2 ${pathname === link.href
+                    ? "text-secondary border-secondary"
+                    : "text-primary border-transparent"
+                    }`}
                 >
                   {link.name}
                 </Link>

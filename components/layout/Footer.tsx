@@ -81,13 +81,13 @@ export default function Footer() {
             <li>
               <Link
                 href={whatsappLink}
-                className="text-bodyBg hover:underline"
+                className=" hover:underline"
               >
                 Order via WhatsApp
               </Link>
             </li>
             <li>
-              <span className="text-white/60">Open:</span> Mon – Sat
+               Mon – Sat
             </li>
           </ul>
           {/* Social Links */}
