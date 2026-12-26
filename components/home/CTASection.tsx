@@ -1,12 +1,11 @@
 import Link from 'next/link'
-import { createWhatsAppLink } from '../data/whatsapp';
+import { createWhatsAppLink, PHONE_NUMBER } from '../data/whatsapp';
 
 export default function CTASection() {
   
-    const phoneNumber = '2348105338572'; 
     const defaultMessage = `Hello Favvylee Bakes & Events! I'm interested in ordering: `;
  
-    const whatsappLink = createWhatsAppLink(phoneNumber, defaultMessage);
+    const whatsappLink = createWhatsAppLink(PHONE_NUMBER, defaultMessage);
   return (
     <section className="py-20 px-4 md:px-12 text-secondary font-space-grotesk">
       <div className="max-w-5xl mx-auto text-center">

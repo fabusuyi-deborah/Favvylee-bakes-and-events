@@ -1,22 +1,19 @@
 import MenuHero from '../../components/menu/MenuHero';
 import MenuCategory from '../../components/menu/MenuCategory';
 import { menuData } from '../../components/data/MenuData';
-import MenuTabs from '../../components/menu/MenuTabs';
 import Link from 'next/link';
-import { createWhatsAppLink } from '@/components/data/whatsapp';
+import { createWhatsAppLink, PHONE_NUMBER } from '@/components/data/whatsapp';
 
 export default function MenuPage() {
 
-const phoneNumber = '2348105338572'; 
   const defaultMessage = `Hello Favvylee Bakes & Events! I'll like to order/get a quote for : `;
  
-  const whatsappLink = createWhatsAppLink(phoneNumber, defaultMessage);
+  const whatsappLink = createWhatsAppLink(PHONE_NUMBER, defaultMessage);
   
   return (
     <main className="">
       {/* Hero */}
       <MenuHero />
-      <MenuTabs />
 
       {/* Menu Sections */}
       {menuData.map((category) => (

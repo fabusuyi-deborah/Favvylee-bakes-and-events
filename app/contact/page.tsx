@@ -1,173 +1,89 @@
-import {
-  MessageCircle,
-  MapPin,
-  Clock
-} from "lucide-react";
+import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 
-import { contactMethods, orderGuideItems, socialLinks } from "@/components/data/ContactUsData"
-import { createWhatsAppLink } from "@/components/data/whatsapp";
+import { orderGuideItems, socialLinks } from "@/components/data/ContactUsData";
+import { createWhatsAppLink, PHONE_NUMBER } from "@/components/data/whatsapp";
+
+const details = [
+  { icon: Phone, label: "Call", value: `+${PHONE_NUMBER}`, href: `tel:+${PHONE_NUMBER}` },
+  {
+    icon: Mail,
+    label: "Email",
+    value: "favvyleebakesandevents@gmail.com",
+    href: "mailto:favvyleebakesandevents@gmail.com",
+  },
+  { icon: MapPin, label: "Location", value: "Anambra, Nigeria. We deliver across Anambra." },
+  { icon: Clock, label: "Hours", value: "Monday to Saturday, 9:00 AM to 10:00 PM" },
+];
 
 export default function ContactPage() {
+  const whatsappLink = createWhatsAppLink(
+    PHONE_NUMBER,
+    "Hello Favvylee Bakes & Events! I'm interested in ordering: "
+  );
 
-
-    const phoneNumber = '2348105338572'; 
-    const defaultMessage = `Hello Favvylee Bakes & Events! I'm interested in ordering: `;
- 
-    const whatsappLink = createWhatsAppLink(phoneNumber, defaultMessage);
   return (
-    < section className="font-space-grotesk">
-    {/* Hero */ }
-      <section className="pt-32 pb-10 px-6 md:px-12 text-center">
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-4 bg-white shadow-sm">
-          <MessageCircle size={16} style={{ color: '#D4A5A5' }} />
-          <span className="text-sm font-semibold text-secondary">
-            GET IN TOUCH
-          </span>
-        </div>
-        <h1 className="text-4xl md:text-5xl font-bold mb-4 text-secondary" >
-          Contact Us
-        </h1>
-        <p className="text-md text-secondary/75 max-w-xl mx-auto font-inter">
-          Have a question, want to place an order, or planning an event? Wed love to hear from you.
-        </p>
-      </section>
-
-      {/* Contact Methods */}
-      <section className="pb-16 px-6 md:px-12">
-        <div
-          className="max-w-7xl mx-auto grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {contactMethods.map((method, index) => {
-            const Icon = method.icon;
-            const Component = method.href ? 'a' : 'div';
-            return (
-              <Component
-                key={index}
-                href={method.title === "WhatsApp" ? whatsappLink :  method.href}
-                data-aos="fade-up"
-                data-aos-delay ={index*100}
-                className="rounded-2xl border bg-white p-6 text-center transition hover:shadow-lg"
-                style={{ borderColor: '#E8D4D4' }}
-              >
-                <Icon className="w-8 h-8 mx-auto mb-3 text-primary"  />
-                <h3 className="font-bold mb-2 text-primary">
-                  {method.title}
-                </h3>
-                <p className="text-secondary/75 text-sm font-inter">
-                  {method.description}
-                </p>
-                <p className="text-secondary/75 text-sm mt-2 font-inter">
-                  {method.number}
-                </p>
-              </Component>
-            );
-          })}
-
-          {/* Location Card */}
-          <div 
-            data-aos="fade-up"
-            data-aos-delay ="300"
-            className="rounded-2xl border bg-white p-6 text-center border-[#E8D4D4] hover:shadow-lg">
-            <MapPin className="w-8 h-8 mx-auto mb-3 text-primary" />
-            <h3 className="font-bold mb-2 text-primary">
-              Location
-            </h3>
-            <p className="text-secondary/75 text-sm font-inter">
-              Anambra, Nigeria
-              <br />
-              Delivery available across Anambra
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Order Guide & Business Hours */}
-      <section className="pb-16 px-6 md:px-12">
-        <div
-          data-aos="fade-up"
-          data-aos-delay ="300"
-          className="max-w-5xl mx-auto grid md:grid-cols-2 gap-6">
-          {/* Order Guide */}
-          <div 
-            className="bg-white rounded-2xl border p-8 border-[#E8D4D4]"
+    <section className="px-6 md:px-12 pt-28 md:pt-32 pb-20 font-space-grotesk">
+      <div className="max-w-5xl mx-auto grid gap-10 md:grid-cols-2">
+        {/* Order panel */}
+        <div className="rounded-3xl bg-secondary text-white p-8 md:p-10">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4">Let’s talk about your order</h1>
+          <p className="font-inter mb-6">Send us a message with:</p>
+          <ul className="font-inter divide-y divide-white/20 mb-8">
+            {orderGuideItems.map((item) => (
+              <li key={item.label} className="py-3">
+                <strong>{item.label}</strong> {item.detail}
+              </li>
+            ))}
+          </ul>
+          <a
+            href={whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-4 font-semibold text-secondary hover:bg-light transition"
           >
-            <h3 className="font-bold text-xl mb-4 text-primary">
-              Quick Order Guide
-            </h3>
-            <p className="text-secondary/75 text-sm mb-4">
-              When placing an order, please include:
-            </p>
-            <ul className="space-y-2 font-inter">
-              {orderGuideItems.map((item, index) => (
-                <li key={index} className="flex items-start gap-2 text-secondary/75 text-sm">
-                  <span className="text-primary/75">•</span>
-                  <span>
-                    <strong className="text-primary">{item.label}</strong> {item.detail}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Business Hours */}
-          <div 
-            data-aos="fade-up"
-            data-aos-delay ="300"
-            className="bg-white rounded-2xl border p-8 border-[#E8D4D4]"
-          >
-            <div className="flex items-center gap-2 mb-4">
-              <Clock className="w-6 h-6 text-primary" />
-              <h3 className="font-bold text-xl text-primary">
-                Business Hours
-              </h3>
-            </div>
-            <p className="text-secondary/75 text-lg mb-2">Monday – Saturday</p>
-            <p className="font-semibold text-2xl mb-4" style={{ color: '#8B6F6F' }}>
-              9:00 AM – 10:00 PM
-            </p>
-            <p className="text-sm text-secondary/75">
-              Hours may vary on holidays or for large event orders.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Social Media */}
-      <section className="pb-4 px-6 md:px-12">
-        <div className="max-w-2xl mx-auto text-center">
-          <h3 className="text-2xl font-bold mb-6 text-primary">
-            Follow Us
-          </h3>
-          <div className="flex justify-center gap-4">
-            {socialLinks.map((social, index) => {
-              const Icon = social.icon;
-              return (
-                <a
-                  key={index}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center w-14 h-14 rounded-full text-white transition hover:opacity-90 shadow-lg bg-primary" 
-                  aria-label={social.label}
-                >
-                  <Icon className="w-6 h-6" />
-                </a>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Response Note */}
-      <section className="pb-20 px-6 text-center">
-        <div 
-          className="max-w-xl mx-auto rounded-2xl p-6"
-        >
-          <p className="text-sm text-secondary/75">
-            We usually respond to messages within 24 hours
+            <MessageCircle size={20} />
+            Chat on WhatsApp
+          </a>
+          <p className="text-sm text-white/70 mt-3 text-center">
+            We usually reply within 24 hours.
           </p>
         </div>
-      </section>
-  
-  </section>
+
+        {/* Other ways to reach her */}
+        <div className="flex flex-col justify-center">
+          <ul className="divide-y divide-primary/15">
+            {details.map(({ icon: Icon, label, value, href }) => (
+              <li key={label} className="flex gap-4 py-5">
+                <Icon className="w-6 h-6 shrink-0 text-primary" />
+                <div className="min-w-0">
+                  <h2 className="font-bold text-secondary">{label}</h2>
+                  {href ? (
+                    <a href={href} className="font-inter text-secondary/80 underline break-all">
+                      {value}
+                    </a>
+                  ) : (
+                    <p className="font-inter text-secondary/80">{value}</p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div className="flex gap-3 mt-6">
+            {socialLinks.map(({ icon: Icon, href, label }) => (
+              <a
+                key={href}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="flex items-center justify-center w-12 h-12 rounded-full bg-primary text-white hover:opacity-90 transition"
+              >
+                <Icon className="w-5 h-5" />
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }

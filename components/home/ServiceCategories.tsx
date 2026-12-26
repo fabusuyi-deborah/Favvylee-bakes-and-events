@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { services } from "../data/ServicesData";
 
@@ -17,28 +18,21 @@ export default function ServiceCategories() {
 
         {/* Cards */}
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((service, index) => (
-            <Link key={service.title}
-              href={service.href} className="group"
-              data-aos="fade-right"
-              dat-aos-delay={index*100}>
-              <div className="h-full rounded-2xl bg-light p-6 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-lg hover:shadow-[#D19C65]/20">
-                <div className="text-4xl mb-4 text-primary">
-                  <service.icon size={32} />
-                </div>
-
-                <h3 className="text-xl font-heading text-secondary mb-2">
-                  {service.title}
-                </h3>
-
-                <p className="text-secondary/80 mb-4 font-inter">
-                  {service.description}
-                </p>
-
-                <span className="inline-block text-sm font-medium text-primary group-hover:underline">
-                  Learn more →
-                </span>
+          {services.map((service) => (
+            <Link key={service.title} href={service.href} className="group">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl mb-4">
+                <Image
+                  src={service.image}
+                  alt={service.title}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                />
               </div>
+              <h3 className="text-xl font-semibold text-secondary group-hover:underline">
+                {service.title}
+              </h3>
+              <p className="text-secondary/80 font-inter">{service.description}</p>
             </Link>
           ))}
         </div>

@@ -8,21 +8,19 @@ type Props = {
 
 export default function GallerySection({ id, title, images }: Props) {
   return (
-    <section id={id} className="py-16 px-6 md:px-12 font-space-grotesk">
-      <div className="max-w-6xl mx-auto">
+    <section id={id} className="scroll-mt-32 py-10 px-6 md:px-12 font-space-grotesk">
+      <div className="max-w-5xl mx-auto">
         {/* Section title */}
-        <h2 className="text-2xl md:text-3xl font-heading font-bold text-secondary mb-8">
+        <h2 className="text-2xl md:text-3xl font-heading font-bold text-secondary mb-6">
           {title}
         </h2>
 
         {/* Image grid */}
-        <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
           {images.map((src, index) => (
             <div
               key={index}
-              data-aos="fade-right"
-              data-aos-delay={index*100}
-              className="overflow-hidden rounded-xl bg-white hover:shadow-lg transition-shadow"
+              className="aspect-square overflow-hidden rounded-xl bg-white hover:shadow-lg transition-shadow"
             >
               <Image
                 src={src}

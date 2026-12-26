@@ -1,3 +1,5 @@
+export const PHONE_NUMBER = '2348105338572';
+
 export const createWhatsAppLink = (
   phoneNumber: string,
   message: string): string => {

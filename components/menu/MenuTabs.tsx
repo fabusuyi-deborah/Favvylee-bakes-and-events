@@ -8,30 +8,21 @@ export default function MenuTabs() {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        let maxRatio = 0;
-        let active = menuData[0].id;
-        entries.forEach((entry) => {
-          if (entry.intersectionRatio > maxRatio) {
-            maxRatio = entry.intersectionRatio;
-            active = entry.target.id;
-          }
-        });
-        setActiveId(active);
-      },
-      {
-        rootMargin: "0px 0px -50%",
-        threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1],
-      }
-    );
+    // The active tab is the last section whose top has passed under the tabs
+    const updateActive = () => {
+      let current = menuData[0].id;
+      menuData.forEach((category) => {
+        const element = document.getElementById(category.id);
+        if (element && element.getBoundingClientRect().top <= 160) {
+          current = category.id;
+        }
+      });
+      setActiveId(current);
+    };
 
-    menuData.forEach((category) => {
-      const element = document.getElementById(category.id);
-      if (element) observer.observe(element);
-    });
-
-    return () => observer.disconnect();
+    updateActive();
+    window.addEventListener("scroll", updateActive, { passive: true });
+    return () => window.removeEventListener("scroll", updateActive);
   }, []);
 
   const handleClick = (id: string) => {
@@ -98,7 +89,7 @@ export default function MenuTabs() {
       </div>
 
       {/* Desktop Tabs */}
-      <ul className="hidden md:flex gap-6 overflow-x-auto hide-scrollbar justify-center">
+      <ul className="hidden md:flex gap-3 overflow-x-auto hide-scrollbar max-w-5xl mx-auto">
         {menuData.map((category) => (
           <li key={category.id}>
             <button

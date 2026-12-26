@@ -1,0 +1,100 @@
+diff --git a/app/layout.tsx b/app/layout.tsx
+index 503969e..65497da 100644
+--- a/app/layout.tsx
++++ b/app/layout.tsx
+@@ -1,6 +1,7 @@
+ import "./globals.css";
+ import type { Metadata } from "next";
+ import Navbar from "@/components/layout/Navbar";
++import ScrollToTop from "@/components/layout/ScrollToTop";
+ 
+ import Footer from '@/components/layout/Footer';
+ import { MessageCircle } from "lucide-react";
+@@ -48,6 +49,7 @@ export default function RootLayout({
+           <Navbar />
+           <main>{children}</main>
+           <Footer />
++          <ScrollToTop />
+ 
+           <a
+             href={whatsappLink}
+diff --git a/app/menu/page.tsx b/app/menu/page.tsx
+index 7dcd553..cf63b58 100644
+--- a/app/menu/page.tsx
++++ b/app/menu/page.tsx
+@@ -1,7 +1,6 @@
+ import MenuHero from '../../components/menu/MenuHero';
+ import MenuCategory from '../../components/menu/MenuCategory';
+ import { menuData } from '../../components/data/MenuData';
+-import MenuTabs from '../../components/menu/MenuTabs';
+ import Link from 'next/link';
+ import { createWhatsAppLink, PHONE_NUMBER } from '@/components/data/whatsapp';
+ 
+@@ -15,7 +14,6 @@ export default function MenuPage() {
+     <main className="">
+       {/* Hero */}
+       <MenuHero />
+-      <MenuTabs />
+ 
+       {/* Menu Sections */}
+       {menuData.map((category) => (
+diff --git a/components/layout/Navbar.tsx b/components/layout/Navbar.tsx
+index f6d79ee..6bf3412 100644
+--- a/components/layout/Navbar.tsx
++++ b/components/layout/Navbar.tsx
+@@ -51,9 +51,7 @@ export default function Navbar() {
+       />
+ 
+       <header
+-        className={`${
+-          pathname === "/menu" ? "relative" : "fixed top-0 left-0 w-full z-50"
+-        } transition-all duration-300  ${
++        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300  ${
+           scrolled ? "bg-white shadow-lg" : ""
+         }`}
+       >
+diff --git a/components/layout/ScrollToTop.tsx b/components/layout/ScrollToTop.tsx
+new file mode 100644
+index 0000000..03d21d8
+--- /dev/null
++++ b/components/layout/ScrollToTop.tsx
+@@ -0,0 +1,27 @@
++"use client";
++
++import { useEffect, useState } from "react";
++import { ArrowUp } from "lucide-react";
++
++export default function ScrollToTop() {
++  const [visible, setVisible] = useState(false);
++
++  useEffect(() => {
++    const handleScroll = () => setVisible(window.scrollY > 400);
++    handleScroll();
++    window.addEventListener("scroll", handleScroll, { passive: true });
++    return () => window.removeEventListener("scroll", handleScroll);
++  }, []);
++
++  if (!visible) return null;
++
++  return (
++    <button
++      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
++      aria-label="Back to top"
++      className="fixed bottom-24 right-6 z-40 bg-primary text-white p-4 rounded-full shadow-lg hover:bg-secondary transition"
++    >
++      <ArrowUp size={28} />
++    </button>
++  );
++}
+diff --git a/components/menu/MenuHero.tsx b/components/menu/MenuHero.tsx
+index 82ff588..5ecdc12 100644
+--- a/components/menu/MenuHero.tsx
++++ b/components/menu/MenuHero.tsx
+@@ -1,6 +1,6 @@
+ export default function MenuHero() {
+   return (
+-    <section className="px-6 md:px-12 pt-8 pb-10 font-space-grotesk">
++    <section className="px-6 md:px-12 pt-28 pb-4 font-space-grotesk">
+       <div className="max-w-5xl mx-auto">
+         <h1 className="text-4xl md:text-5xl font-bold text-secondary mb-3">
+           Our Menu

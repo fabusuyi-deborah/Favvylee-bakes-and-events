@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { createWhatsAppLink, PHONE_NUMBER } from "../data/whatsapp";
 
 type MenuItem = {
   name: string;
@@ -22,7 +23,7 @@ export default function MenuCategory({
   return (
     <section
       id={id}
-      className="scroll-mt-32 py-16 px-6 md:px-12"
+      className="scroll-mt-32 py-10 px-6 md:px-12"
     >
       <div className="max-w-5xl mx-auto font-space-grotesk">
         {/* Header */}
@@ -39,34 +40,43 @@ export default function MenuCategory({
         </div>
 
         {/* Items */}
-        <ul className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
-          {items.map((item, index) => (
+        <ul className="grid gap-x-10 md:grid-cols-2">
+          {items.map((item) => (
             <li
-              key={index}
-              data-aos="fade-right"
-              data-aos-delay = {index*100}
-              className="rounded-xl border border-[#D4A5A5]/40 bg-white px-5 py-4"
+              key={item.name}
+              className="flex items-center gap-4 py-4 border-b border-primary/15"
             >
-
-              {item.image && item.image.trim()  !=='' &&(
+              {item.image && (
                 <Image
                   src={item.image}
                   alt={item.name}
-                  width={250}
-                  height={300}
-                  className="w-full h-60 object-cover rounded-md mb-3"
+                  width={80}
+                  height={80}
+                  className="w-20 h-20 shrink-0 rounded-full object-cover"
                 />
               )}
 
-              <p className="font-medium text-[#4A1C1C]">
-                {item.name}
-              </p>
+              <div className="flex-1 min-w-0">
+                <p className="font-semibold text-secondary">{item.name}</p>
+                {item.note && (
+                  <p className="text-sm text-secondary/70 font-inter">
+                    {item.note}
+                  </p>
+                )}
+              </div>
 
-              {item.note && (
-                <p className="mt-1 text-sm text-[#4A1C1C]/60">
-                  {item.note}
-                </p>
-              )}
+              <a
+                href={createWhatsAppLink(
+                  PHONE_NUMBER,
+                  `Hello Favvylee Bakes & Events! I'd like to order: ${item.name}`
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Order ${item.name} on WhatsApp`}
+                className="shrink-0 rounded-full border border-primary px-4 py-2 text-sm font-medium text-primary hover:bg-primary/10 transition"
+              >
+                Order
+              </a>
             </li>
           ))}
         </ul>
