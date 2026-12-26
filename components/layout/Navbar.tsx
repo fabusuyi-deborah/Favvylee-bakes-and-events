@@ -5,7 +5,7 @@ import { Menu, X, ShoppingBag } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { createWhatsAppLink } from "../data/whatsapp";
+import { createWhatsAppLink, PHONE_NUMBER } from "../data/whatsapp";
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -16,7 +16,6 @@ export default function Navbar() {
     { name: "Home", href: "/" },
     { name: "Menu", href: "/menu" },
     { name: "Gallery", href: "/gallery" },
-    { name: "Events", href: "/events" },
     { name: "Contact", href: "/contact" },
   ];
 
@@ -35,10 +34,9 @@ export default function Navbar() {
     };
   }, [isMenuOpen]);
 
-    const phoneNumber = '23480105338572'; 
     const defaultMessage = `Hello Favvylee Bakes & Events! I'm interested in ordering: `;
  
-    const whatsappLink = createWhatsAppLink(phoneNumber, defaultMessage);
+    const whatsappLink = createWhatsAppLink(PHONE_NUMBER, defaultMessage);
 
   return (
     <>
@@ -53,15 +51,13 @@ export default function Navbar() {
       />
 
       <header
-        className={`${
-          pathname === "/menu" ? "relative" : "fixed top-0 left-0 w-full z-50"
-        } transition-all duration-300  ${
+        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300  ${
           scrolled ? "bg-white shadow-lg" : ""
         }`}
       >
         <nav className="max-w-7xl mx-auto flex items-center justify-between px-6 lg:px-8 py-3  font-space-grotesk">
           {/* Logo */}
-          <Link href="#home" className="flex items-center z-50">
+          <Link href="/" className="flex items-center z-50">
             <Image
               width={110}
               height={55}
@@ -78,7 +74,11 @@ export default function Navbar() {
               <li key={link.name}>
                 <Link
                   href={link.href}
-                  className="text-[15px] font-semibold text-primary hover:text-secondary transition-colors uppercase tracking-wide"
+                  aria-current={pathname === link.href ? "page" : undefined}
+                  className={`text-[15px] font-semibold hover:text-secondary transition-colors uppercase tracking-wide pb-1 border-b-2 ${pathname === link.href
+                    ? "text-secondary border-secondary"
+                    : "text-primary border-transparent"
+                    }`}
                 >
                   {link.name}
                 </Link>
@@ -94,7 +94,7 @@ export default function Navbar() {
               rel="noopener noreferrer"
               className="flex items-center gap-2 bg-primary rounded-full px-7 py-3 text-[15px] font-bold text-white transition-all hover:bg-secondary uppercase tracking-wide"
             >
-              Get Started
+              Order on WhatsApp
             </Link>
           </div>
 
@@ -143,7 +143,12 @@ export default function Navbar() {
                 key={link.name}
                 href={link.href}
                 onClick={() => setIsMenuOpen(false)}
-                className="text-2xl font-bold text-secondary hover:text-secondary/80 py-4 border-b border-gray-100 uppercase tracking-wide text-center transition-colors"
+                aria-current={pathname === link.href ? "page" : undefined}
+                className={`text-2xl font-bold py-4 border-b uppercase tracking-wide text-center transition-colors ${
+                  pathname === link.href
+                    ? "text-primary border-primary"
+                    : "text-secondary border-gray-100"
+                }`}
               >
                 {link.name}
               </Link>
@@ -160,7 +165,7 @@ export default function Navbar() {
               className="flex items-center justify-center gap-2 w-full rounded-full bg-primary px-6 py-4 text-lg font-bold text-white hover:bg-secondary transition-all uppercase tracking-wide shadow-lg "
             >
               <ShoppingBag size={22} />
-              Get Started
+              Order on WhatsApp
             </Link>
           </div>
         </div>

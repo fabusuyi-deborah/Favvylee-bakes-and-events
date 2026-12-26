@@ -1,11 +1,11 @@
 import "./globals.css";
 import type { Metadata } from "next";
-import AOSInit from "@/components/AOSInit";
 import Navbar from "@/components/layout/Navbar";
+import ScrollToTop from "@/components/layout/ScrollToTop";
 
 import Footer from '@/components/layout/Footer';
 import { MessageCircle } from "lucide-react";
-import { createWhatsAppLink } from "@/components/data/whatsapp";
+import { createWhatsAppLink, PHONE_NUMBER } from "@/components/data/whatsapp";
 
 import { Space_Grotesk, Inter } from "next/font/google";
 
@@ -37,20 +37,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
 
-    const phoneNumber = '2348105338572'; 
     const defaultMessage = `Hello Favvylee Bakes & Events! I'm interested in ordering: `;
  
-    const whatsappLink = createWhatsAppLink(phoneNumber, defaultMessage);
+    const whatsappLink = createWhatsAppLink(PHONE_NUMBER, defaultMessage);
   
     return (
       <html lang="en">
         <body
           className={`${spaceGrotesk.variable} ${inter.variable} font-inter min-h-screen flex flex-col`}
         >
-          <AOSInit />
           <Navbar />
           <main>{children}</main>
           <Footer />
+          <ScrollToTop />
 
           <a
             href={whatsappLink}

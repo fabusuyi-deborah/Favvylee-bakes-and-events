@@ -10,7 +10,7 @@ export const galleryData = [
     alt: 'Cakes',
   },
   {
-    id: 'chin-chin & peanut',
+    id: 'chin-chin-peanut',
     title: 'Chin-chin & Peanut',
     images: [
       '/chin-chin.jpeg',
@@ -64,7 +64,7 @@ export const galleryData = [
       '/gallery3.jpeg',
       '/snack-tray.jpeg',
       '/soup-bowl.jpeg',
-      '/peppered-proteins.jpeg'
+      '/Peppered-proteins.jpeg'
     ],
   },
 ];

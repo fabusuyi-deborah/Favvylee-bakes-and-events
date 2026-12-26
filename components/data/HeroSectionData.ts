@@ -1,22 +1,18 @@
 export const slides = [
     {
       image: "/hero-cake.jpg",
-    alt: "Delicious cake",
-    badge: {value: "100% ", label:"fresh material"}
+    alt: "Delicious cake"
     },
     {
       image: "/parfait2.jpeg",
-      alt: "Beautiful wedding cake",
-      badge: {value:"100%", label: "Clean ingreient"}
+      alt: "Yogurt parfait cups"
   },
   {
     image: "/gallery4.jpeg",
-    alt: "",
-    badge : {value: "100%",  label: "Tasty chops"}
+    alt: "Small chops box"
     },
     {
       image: "/gallery8.jpeg",
-      alt: "Custom birthday cake",
-      badge: {value:"100%", label: "Delicious"}
+      alt: "Custom birthday cake"
     },
   ];

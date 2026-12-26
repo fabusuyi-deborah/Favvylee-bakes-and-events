@@ -1,13 +1,12 @@
 import Link from "next/link";
 import { Facebook, Instagram } from "lucide-react";
-import { createWhatsAppLink } from "../data/whatsapp";
+import { createWhatsAppLink, PHONE_NUMBER } from "../data/whatsapp";
 
 export default function Footer() {
 
-      const phoneNumber = '2348105338572'; 
       const defaultMessage = `Hello Favvylee Bakes & Events! I'll like to order/get a quote for : `;
    
-    const whatsappLink = createWhatsAppLink(phoneNumber, defaultMessage);
+    const whatsappLink = createWhatsAppLink(PHONE_NUMBER, defaultMessage);
   return (
     <footer className="bg-secondary text-white px-4 md:px-12 pt-16 pb-8 font-space-grotesk">
       <div className="max-w-6xl mx-auto grid gap-10 md:grid-cols-4">
@@ -37,11 +36,6 @@ export default function Footer() {
               </Link>
             </li>
             <li>
-              <Link href="/events">
-                Events
-              </Link>
-            </li>
-            <li>
               <Link href="/gallery">
                 Gallery
               </Link>
@@ -54,7 +48,7 @@ export default function Footer() {
           <h4 className="text-white font-medium mb-3">Services</h4>
           <ul className="space-y-2 text-sm font-inter">
             <li>
-              <Link href ="/menu#desserts">
+              <Link href ="/menu#cakes-desserts">
                 Custom Cakes
               </Link>
             </li>
@@ -72,7 +66,7 @@ export default function Footer() {
             </li>
 
             <li>
-              <Link href="menu#catering-events">
+              <Link href="/menu#catering-events">
                 Event Planning & Decor
               </Link>
             </li>
@@ -87,13 +81,13 @@ export default function Footer() {
             <li>
               <Link
                 href={whatsappLink}
-                className="text-bodyBg hover:underline"
+                className=" hover:underline"
               >
                 Order via WhatsApp
               </Link>
             </li>
             <li>
-              <span className="text-white/60">Open:</span> Mon – Sat
+               Mon – Sat
             </li>
           </ul>
           {/* Social Links */}
